@@ -13,6 +13,11 @@ import { DatabaseService } from './database/database.service';
 import { BillsModule } from './entities/bills/bills.module';
 import { PlansModule } from './entities/plans/plans.module';
 import { PaymentsModule } from './entities/payments/payments.module';
+import { CardHeadersModule } from './card-headers/card-headers.module';
+import { CardsDataModule } from './cards-data/cards-data.module';
+import { CardCategoriesModule } from './card-categories/card-categories.module';
+import { TemplatesModule } from './templates/templates.module';
+import { CompaniesCategoriesModule } from './companies_categories/companies_categories.module';
 
 @Module({
     imports: [
@@ -25,7 +30,12 @@ import { PaymentsModule } from './entities/payments/payments.module';
         AdminsModule,
         BillsModule,
         PlansModule,
-        PaymentsModule
+        PaymentsModule,
+        CardHeadersModule,
+        CardsDataModule,
+        CardCategoriesModule,
+        TemplatesModule,
+        CompaniesCategoriesModule
     ],
     controllers: [AppController],
     providers: [AppService, DatabaseService],
