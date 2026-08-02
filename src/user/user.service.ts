@@ -3,6 +3,7 @@ import { type User, UserCreateDTO, UserGetDTO } from './user.dto';
 import { UsersService } from 'src/entities/users/users.service';
 import { AdminsService } from 'src/entities/admins/admins.service';
 import { DatabaseService } from 'src/database/database.service';
+import { isEmail } from 'class-validator';
 
 @Injectable()
 export class UserService {
@@ -20,6 +21,15 @@ export class UserService {
         if (!data.id_user && data.email)
             return this.dbService.get_user_by_id(data.email);
         throw new BadRequestException('Invalid Data');
+    }
+
+    async get_user_role(email: string) {
+        if (!isEmail(email))
+            throw new BadRequestException('Email is not valid')
+        const user = await this.get_user({ email: email });
+        if (!user)
+            throw new NotFoundException('User not found')
+        return user.role;
     }
 
     async create(user: UserCreateDTO): Promise<User> {

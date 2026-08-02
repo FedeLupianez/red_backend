@@ -86,4 +86,8 @@ export class FoldersService {
             throw new InternalServerErrorException('Error saving access token');
         return true;
     }
+
+    async exists(id_folder: string): Promise<boolean> {
+        return this.folderRepo.exists({ where: { id_folder: id_folder } });
+    }
 }

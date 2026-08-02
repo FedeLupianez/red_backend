@@ -13,11 +13,11 @@ import { DatabaseService } from './database/database.service';
 import { BillsModule } from './entities/bills/bills.module';
 import { PlansModule } from './entities/plans/plans.module';
 import { PaymentsModule } from './entities/payments/payments.module';
-import { CardHeadersModule } from './card-headers/card-headers.module';
-import { CardsDataModule } from './cards-data/cards-data.module';
-import { CardCategoriesModule } from './card-categories/card-categories.module';
-import { TemplatesModule } from './templates/templates.module';
-import { CompaniesCategoriesModule } from './companies_categories/companies_categories.module';
+import { CardCategoriesModule } from './entities/card-categories/card-categories.module';
+import { TemplatesModule } from './entities/templates/templates.module';
+import { CompaniesCategoriesModule } from './entities/companies_categories/companies_categories.module';
+import { CardsModule } from './entities/cards/cards.module';
+import { CardsController } from './entities/cards/cards.controller';
 
 @Module({
     imports: [
@@ -31,13 +31,12 @@ import { CompaniesCategoriesModule } from './companies_categories/companies_cate
         BillsModule,
         PlansModule,
         PaymentsModule,
-        CardHeadersModule,
-        CardsDataModule,
         CardCategoriesModule,
         TemplatesModule,
-        CompaniesCategoriesModule
+        CompaniesCategoriesModule,
+        CardsModule
     ],
-    controllers: [AppController],
+    controllers: [AppController, CardsController],
     providers: [AppService, DatabaseService],
 })
 export class AppModule { }

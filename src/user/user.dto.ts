@@ -1,9 +1,11 @@
 import { IsBoolean, IsEmail, IsNotEmpty, IsString } from "class-validator";
+import { UserRole } from "src/entities/users/users.entity";
 
 export interface User {
     id_user: string;
     email: string;
     password: string;
+    role: UserRole;
 }
 
 export class UserGetDTO {

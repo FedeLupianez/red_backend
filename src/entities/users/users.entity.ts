@@ -1,6 +1,11 @@
 import { hash } from "argon2";
 import { BeforeInsert, Column, Entity, PrimaryGeneratedColumn } from "typeorm";
 
+export enum UserRole {
+    ADMIN = 'ADMIN',
+    USER = 'USER',
+};
+
 @Entity('UsersNasked')
 export class UsersEntity {
     @PrimaryGeneratedColumn('uuid', { name: 'id_user' })
@@ -23,6 +28,9 @@ export class UsersEntity {
 
     @Column({ type: 'boolean', default: true })
     active: boolean;
+
+    @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
+    role: UserRole;
 
     @BeforeInsert()
     async hashPassword() {
